@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RozKaHisab</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>RozKaHisab</h1>
+        <p>Your Daily Work and Payment Assistant</p>
+    </header>
+
+    <main>
+
+        <section class="voice-section">
+
+            <h2>Talk to RozKaHisab</h2>
+
+            <p>Select your language and tell me about your work today.</p>
+
+            <select id="language">
+                <option value="en-IN">English</option>
+                <option value="te-IN">తెలుగు (Telugu)</option>
+                <option value="hi-IN">हिन्दी (Hindi)</option>
+                <option value="ta-IN">தமிழ் (Tamil)</option>
+            </select>
+
+            <div class="buttons">
+                <button id="micButton">🎙 Start Speaking</button>
+                <button id="stopButton">Stop</button>
+            </div>
+
+            <h3>What you said</h3>
+            <p id="transcript">Your speech will appear here.</p>
+
+            <p id="message"></p>
+
+        </section>
+
+
+        <section class="dashboard">
+
+            <h2>Today's Summary</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Working Hours</h3>
+                    <p id="hours">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Earnings</h3>
+                    <p id="earnings">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Received</h3>
+                    <p id="received">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Advance</h3>
+                    <p id="advance">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Pending Payment</h3>
+                    <p id="pending">₹0</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="records-section">
+
+            <h2>Previous Records</h2>
+
+            <button id="refreshButton">Refresh Records</button>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Hours</th>
+                            <th>Earnings</th>
+                            <th>Received</th>
+                            <th>Advance</th>
+                            <th>Pending</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recordsBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
